@@ -4,7 +4,7 @@ class CategoriasModel{
 
     static async obtenerCategorias(){
         
-        const [resultadoDatos] = await database.query ("SELECT * FROM movimientos")
+        const [resultadoDatos] = await database.query ("SELECT * FROM categoria")
         console.log(resultadoDatos)
         return resultadoDatos
         
