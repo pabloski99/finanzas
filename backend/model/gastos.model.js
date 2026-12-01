@@ -9,6 +9,11 @@ class GastosModel{
         `)
         return resultados
     }
+      
+    static async CrearGastos(){
+         const [resultados] = await database.query("INSERT INTO transacciones" )
+        return resultados
+      }
 }
 
 const prueba =GastosModel
