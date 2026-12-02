@@ -1,4 +1,7 @@
 const categorias = document.getElementById('categoria')
+let monto = document.getElementById("monto")
+let fecha = document.getElementById("fecha")
+
 
 fetch('http://localhost:3000/api/categorias')
 .then(respuesta => respuesta.json()).then(datos => {
@@ -24,3 +27,23 @@ fetch('http://localhost:3000/api/gastos')
         </div>`
     }
   })
+  function guardarGastos(){
+   
+   const formulario = {
+   monto: monto.valueAsNumber,
+   fecha: fecha.value,
+  categoria: categoria.value
+   }
+   
+    fetch("http://localhost:3000/api/gastos",{
+      method: 'POST',
+      headers:{
+        'Content-Type': 'aplication/json'
+      },
+      body: JSON.stringify(formulario)
+
+    })
+
+    
+  
+  }
