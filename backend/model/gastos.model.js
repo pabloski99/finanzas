@@ -11,9 +11,9 @@ class GastosModel{
         return resultados
     }
 
-    static async crearGastos(gastos){
+    static async crearGastos(monto, fecha, id_categoria){
         const [resultados] = await database.query(
-            "INSERT INTO movimiento (monto, fecha, id_categoria)",
+            "INSERT INTO movimiento (monto, fecha, id_categoria) VALUES (?,?,?)",
             [gastos.monto, gastos.fecha, gastos.id_categoria]
         )
         return resultados

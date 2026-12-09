@@ -27,7 +27,7 @@ fetch('http://localhost:3000/api/gastos')
         </div>`
     }
   })
-  function guardarGastos(){
+  function guardarGasto(){
    
    const formulario = {
    monto: monto.valueAsNumber,
